@@ -1,7 +1,12 @@
-fastapi
-uvicorn[standard]
-sqlmodel
-httpx
+# Версии зафиксированы на последнем рабочем деплое (08.08.2026): SQLAlchemy 2.1 и новый
+# sqlmodel ломают старт и сохранение дат. Поднимать только вместе с прогоном тестов.
+fastapi==0.141.1
+starlette==1.4.1
+pydantic==2.13.4
+uvicorn[standard]==0.52.1
+sqlmodel==0.0.39
+SQLAlchemy==2.0.51
+httpx==0.28.1
 python-dotenv
-psycopg2-binary
-python-docx
+psycopg2-binary==2.9.12
+python-docx==1.2.0
