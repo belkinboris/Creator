@@ -39,7 +39,18 @@ from pydantic import BaseModel
 from sqlmodel import Field, Session, SQLModel, create_engine, select
 
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///./sozdatel.db")
+
+
+def _with_driver(url: str) -> str:
+    """Называем драйвер явно: с SQLAlchemy 2.1 адрес postgresql:// означает psycopg 3,
+    а в requirements.txt стоит psycopg2. Без этого приложение падает при старте."""
+    for prefix in ("postgresql://", "postgres://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg2://" + url[len(prefix):]
+    return url
+
+
+DATABASE_URL = _with_driver(os.environ.get("DATABASE_URL", "sqlite:///./sozdatel.db"))
 _engine_kwargs = {}
 if DATABASE_URL.startswith("sqlite"):
     _engine_kwargs["connect_args"] = {"check_same_thread": False}
