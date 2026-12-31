@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Новогодние куранты</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a6fc4">
+<style>
+/* Советская новогодняя открытка: ровное вечернее небо, снег, красный, мандарин, хвоя */
+@font-face{font-family:Yeseva;src:url(static/yeseva-one-cyrillic-400-normal.woff2);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Yeseva;src:url(static/yeseva-one-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Golos;font-weight:400;src:url(static/golos-text-cyrillic-400-normal.woff2);unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Golos;font-weight:400;src:url(static/golos-text-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Golos;font-weight:700;src:url(static/golos-text-cyrillic-700-normal.woff2);unicode-range:U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Golos;font-weight:700;src:url(static/golos-text-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light;--sky:#2a6fc4;--deep:#17407f;--ink:#12284d;--snow:#fff;--ice:#dcebfb;--red:#d6362a;--mand:#ffa02b;--pine:#17805a;--rose:#f5bccb}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100dvh;background:var(--sky);color:var(--snow);font:17px/1.45 Golos,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:Yeseva,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(33px,9vw,58px)}h2{font-size:clamp(26px,7vw,42px)}
+p{margin:0;text-wrap:pretty}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--mand);outline-offset:3px}
+#stage{position:relative;z-index:1;flex:1;width:100%;max-width:1120px;margin:auto;padding:58px 18px 24px;display:flex;flex-direction:column;gap:18px}
+.center{text-align:center;align-items:center}
+.col{display:flex;flex-direction:column;gap:16px;width:100%;max-width:560px;margin-inline:auto}
+.btn{min-height:56px;padding:14px 28px;border:0;border-radius:16px;background:var(--red);color:#fff;font-weight:700;font-size:19px;box-shadow:0 5px 0 #96190f}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #96190f}
+.btn.alt{background:var(--snow);color:var(--ink);box-shadow:0 5px 0 #9dbbe0}
+.btn:disabled{opacity:.55}
+.plain{background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px}
+.paper{background:var(--snow);color:var(--ink);border-radius:18px;padding:18px}
+input,textarea{width:100%;border:2px solid #9dbbe0;border-radius:12px;padding:14px;font-size:18px;background:#fff;color:var(--ink)}
+textarea{resize:none;height:104px;display:block}
+#mute{position:fixed;z-index:5;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:var(--deep);padding:10px;color:#fff}
+#mute svg{display:block}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+#toast{position:fixed;z-index:12;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;width:max-content;max-width:88vw}
+#toast:empty{display:none}
+#hostbar{position:sticky;bottom:0;z-index:6;background:var(--deep);padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#hostbar:empty{display:none}
+#hostbar .btn{min-height:50px;font-size:17px;padding:12px 18px}
+.land{width:100vw;flex:none;display:block;overflow:visible;margin:auto calc(50% - 50vw) -24px;align-self:stretch;max-height:34dvh;padding-top:12px}
+.dial{display:block;width:min(90vw,54dvh,560px);height:auto;margin:-4px auto 0;overflow:visible}
+.dial text{font-family:Yeseva,Georgia,serif;text-anchor:middle}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{background:var(--deep);border-radius:99px;padding:6px 14px;font-size:16px}
+.chip.off{opacity:.5}.chip.ok{background:var(--pine)}
+.duo{display:grid;gap:18px;width:100%;align-items:center;margin:auto 0}
+.timer{display:flex;align-items:center;gap:16px}
+.timer svg{width:92px;flex:none}
+.timer text{font:400 40px Yeseva,serif;text-anchor:middle;fill:var(--ink)}
+.late .timer svg{animation:shake .3s infinite}
+.clue{background:var(--deep);border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:center;min-height:50px}
+.answers{display:grid;gap:12px;width:100%}
+.ans{border:0;text-align:left;width:100%;display:grid;gap:4px;position:relative;font-size:19px;overflow-wrap:anywhere}
+.ans.in{animation:drop .5s backwards}
+.ans small{font-size:15px;color:#41597f}
+.ans.on{background:var(--mand)}.ans.on small{color:var(--ink)}
+.vote{justify-self:start;margin-top:4px;padding:7px 16px;border-radius:99px;background:var(--red);color:#fff;font-weight:700;font-size:16px}.ans.on .vote{background:var(--ink)}.vote.own{background:none;color:#41597f;font-weight:400;padding-left:0}
+.ans.top{background:var(--mand)}.ans.top small{color:var(--ink)}
+.ans .pin{font-weight:700;color:var(--pine)}
+.ans.top .pin{color:var(--ink)}
+.scene{display:block;width:100%;height:auto;border-radius:22px;overflow:hidden;background:var(--mand);animation:pop .7s}
+.twist{display:flex;gap:16px;align-items:center;background:var(--rose);animation:pop .8s 5s backwards}
+.twist svg{width:112px;flex:none}.twist b{font:400 23px/1.15 Yeseva,serif}
+#box{display:block;border:0;background:none;padding:0;width:min(84vw,46dvh,420px);margin:0 auto}
+#box svg{display:block;overflow:visible;width:100%;height:auto}
+#box.hit svg{animation:hit .16s}
+.bar{height:20px;border-radius:99px;background:var(--deep);overflow:hidden;width:100%}
+.bar i{display:block;height:100%;width:0;background:var(--mand);border-radius:99px;transition:width .3s}
+.fin{display:grid;gap:12px;width:100%}
+.fin .paper{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:10px}
+.fin svg{width:96px;border-radius:12px;display:block}
+.fin b{font:400 21px/1.15 Yeseva,serif;display:block}
+dialog{border:0;border-radius:20px;padding:18px;width:min(94vw,860px);max-height:92dvh;background:var(--snow);color:var(--ink)}
+dialog::backdrop{background:#0b2247cc}
+.cards{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:16px 0}
+.cards canvas{width:100%;border-radius:14px;display:block}
+.cards .btn{width:100%;font-size:16px;min-height:48px;padding:10px;margin-top:10px}
+.q{font-size:1.15em}
+.ask{text-align:left;margin:auto}
+.hints{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 8px}
+.hints button{position:relative;min-height:46px;padding:6px 4px;border:0;border-radius:12px;background:var(--mand);color:var(--ink);font-weight:700;font-size:15px}
+.hints button.lock{background:none;box-shadow:inset 0 0 0 2px #7fb0ea;color:var(--ice);font-weight:400}
+.hints button.open{background:var(--deep);color:#fff;font-weight:400}
+.hints i{position:absolute;top:-10px;right:-4px;background:var(--red);color:#fff;font-style:normal;font-size:14px;line-height:1;padding:5px 8px;border-radius:99px}
+.hints .clue{grid-column:1/-1;display:grid;gap:4px;padding:10px 14px;min-height:0;line-height:1.3}
+#score{position:fixed;z-index:5;top:8px;left:12px;min-width:44px;height:44px;padding:0 14px;border-radius:99px;background:var(--mand);color:var(--ink);font:26px/42px Yeseva,serif;text-align:center}
+#score.bump{animation:bump .5s}
+.fly{position:fixed;z-index:11;pointer-events:none;font:64px/1 Yeseva,serif;opacity:0;animation:up 1.6s ease-out}
+.neg{color:var(--red);-webkit-text-stroke:5px #fff;paint-order:stroke fill}.pos{color:var(--mand);-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;font-size:90px}
+.funny b{background:var(--mand);color:var(--ink);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.table{width:100%;max-width:560px;display:grid;gap:8px}
+.table div{display:grid;grid-template-columns:minmax(0,8.5em) 1fr 2em;gap:10px;align-items:center;text-align:left}
+.table i{height:16px;border-radius:99px;background:var(--ice);overflow:hidden}.table u{display:block;height:100%;background:var(--mand)}.table b{text-align:right}
+.table div:first-child span{font-weight:700}
+@keyframes bump{40%{transform:scale(1.35)}}
+@keyframes up{0%{transform:translate(-50%,0) scale(.5);opacity:0}20%{transform:translate(-50%,-30px) scale(1.15);opacity:1}65%{opacity:1}100%{transform:translate(-50%,-130px);opacity:0}}
+@media(max-width:899px){#stage:has(textarea:focus){padding-top:56px}.ask:has(textarea:focus){gap:10px;margin:0 auto auto}.ask:has(textarea:focus) .timer svg{width:50px}.ask:has(textarea:focus) .timer h2{font-size:22px}.ask:has(textarea:focus) .q{font-size:17px;line-height:1.3}.ask:has(textarea:focus) textarea{height:62px;padding:8px 14px}}
+@media(min-width:900px){#stage>:has(+.land){margin-bottom:7vw}body{font-size:20px}.duo.two{grid-template-columns:1fr 1fr;gap:48px}.answers.many{grid-template-columns:1fr 1fr}.fin{grid-template-columns:1fr 1fr}.ans{font-size:23px}.clue{font-size:21px}}
+@keyframes shake{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes hit{50%{transform:scale(.94) rotate(2deg)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.04)}}
+@keyframes drop{0%{transform:translateY(-26px) rotate(-2deg);opacity:0}}
+/* сцены */
+.scene *{transform-box:fill-box}
+.sc-pour{transform-origin:top;animation:grow .5s 1s backwards,vanish .4s 4.2s forwards}
+.sc-fill{transform-origin:bottom;animation:grow 3s 1.3s backwards}
+.sc-steam{animation:steam 2.4s 4s infinite backwards}
+.sc-steam.b{animation-delay:4.7s}.sc-steam.c{animation-delay:5.4s}
+.sc-buzz{animation:buzz .12s 28 .7s}
+.sc-lens{transform-origin:center;animation:flip 1s 1s backwards}
+.sc-lens.b{animation-delay:1.35s}
+.sc-glass{animation:vanish .5s 1.2s forwards}
+.sc-bill{animation:fall 3.4s linear infinite backwards}
+.sc-l{transform-origin:left bottom;animation:liftl 2.6s 1s cubic-bezier(.4,0,.2,1) both}
+.sc-r{transform-origin:right bottom;animation:liftr 2.6s 1s cubic-bezier(.4,0,.2,1) both}
+.sc-win{animation:light .2s backwards}
+.sc-ship{animation:ship 9s 2.4s linear backwards}
+.sc-ball{animation:bx 1.7s linear infinite alternate}
+.sc-ball g{animation:by .85s cubic-bezier(.2,.6,.5,1) infinite alternate}
+.sc-rl{transform-origin:bottom right;animation:swing 3.4s infinite}
+.sc-rr{transform-origin:bottom left;animation:swing 3.4s 1.7s infinite reverse}
+.sc-bus{animation:bus 9s linear infinite}
+.sc-rain{animation:rain 1.3s linear infinite}
+.sc-coat{transform-origin:top;animation:hang 2.6s ease-out backwards}
+.sc-belt{transform-origin:center;animation:cinch .6s 1.2s backwards}
+.sc-btn{animation:light0 .2s backwards}
+.sc-piece{transform-origin:center;animation:fly .9s cubic-bezier(.3,1.2,.5,1) backwards}
+.sc-type{transform-origin:left;animation:type .34s steps(9) backwards}
+.sc-play{animation:light0 .5s 2.3s backwards}
+.scene .sc-obj{transform-box:view-box;transform-origin:0 0;opacity:0;animation:road 4.8s linear infinite}
+.scene .sc-obj.pick{animation-name:pick}
+.sc-lane{animation:lane 4.8s linear infinite}
+.sc-jump{animation:jump 4.8s linear infinite}
+.sc-bob{animation:bob .3s ease-in-out infinite alternate}
+.sc-leg{transform-origin:top;animation:leg .3s ease-in-out infinite alternate}
+.sc-leg.b{animation-direction:alternate-reverse}
+.sc-finger{animation:swipe 4.8s ease-in-out infinite}
+@keyframes type{0%{transform:scaleX(0)}}
+@keyframes road{0.0%{opacity:1;transform:scale(0.080)}15.0%{opacity:1;transform:scale(0.111)}25.0%{opacity:1;transform:scale(0.151)}35.0%{opacity:1;transform:scale(0.234)}40.0%{opacity:1;transform:scale(0.323)}43.0%{opacity:1;transform:scale(0.418)}45.0%{opacity:1;transform:scale(0.519)}46.5%{opacity:1;transform:scale(0.636)}47.5%{opacity:1;transform:scale(0.748)}48.5%{opacity:1;transform:scale(0.907)}50.0%{opacity:1;transform:scale(1.333)}50.1%,100%{opacity:0;transform:scale(1.333)}}
+@keyframes pick{0.0%{opacity:1;transform:scale(0.080)}15.0%{opacity:1;transform:scale(0.111)}25.0%{opacity:1;transform:scale(0.151)}35.0%{opacity:1;transform:scale(0.234)}40.0%{opacity:1;transform:scale(0.323)}43.0%{opacity:1;transform:scale(0.418)}45.0%{opacity:1;transform:scale(0.519)}46.5%{opacity:1;transform:scale(0.636)}47.5%{opacity:1;transform:scale(0.748)}47.6%,100%{opacity:0;transform:scale(0.748)}}
+@keyframes lane{0%,16%{transform:translateX(0)}21%,42%{transform:translateX(-36px)}47%,100%{transform:translateX(0)}}
+@keyframes jump{0%,68%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.6,.5,1)}75%{transform:translateY(-34px);animation-timing-function:cubic-bezier(.5,0,.8,.4)}82%,100%{transform:translateY(0)}}
+@keyframes bob{to{transform:translateY(-3px)}}
+@keyframes leg{0%{transform:scaleY(1)}100%{transform:scaleY(.45)}}
+@keyframes swipe{0%,12%{transform:translate(0,0)}20%{transform:translate(-40px,2px)}30%,38%{transform:translate(-34px,8px)}46%{transform:translate(6px,2px)}56%,64%{transform:translate(-8px,12px)}72%{transform:translate(-8px,-34px)}84%,100%{transform:translate(0,0)}}
+.scene .sc-rays{transform-box:view-box;transform-origin:200px 196px;animation:turn 40s linear infinite}
+.sc-chain{stroke-dasharray:100 101;animation:draw 1.4s .3s ease-out backwards}
+.scene .sc-gem{transform-box:view-box;transform-origin:200px 142px;animation:hangin .5s 1.5s backwards,sway 3.6s 2s ease-in-out infinite}
+.sc-tw{transform-origin:center;animation:twink 2s infinite backwards}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes draw{0%{stroke-dasharray:0 101}}
+@keyframes hangin{0%{transform:translateY(-40px) scale(.2);opacity:0}}
+@keyframes sway{25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}
+@keyframes twink{0%,100%{transform:scale(0) rotate(0)}50%{transform:scale(1) rotate(45deg)}}
+@keyframes rain{to{transform:translate(-110px,340px)}}
+@keyframes hang{0%{transform:translateY(-320px)}35%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(2deg)}}
+@keyframes cinch{0%{transform:scaleX(0)}}
+@keyframes light0{0%{opacity:0}}
+@keyframes fly{0%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@keyframes grow{0%{transform:scaleY(0)}}
+@keyframes vanish{to{opacity:0}}
+@keyframes buzz{50%{transform:translateX(2px)}}
+@keyframes steam{0%{opacity:0;transform:translateY(16px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}
+@keyframes flip{0%{transform:scaleX(1);opacity:0}1%{opacity:1}50%{transform:scaleX(0)}}
+@keyframes fall{0%{transform:translateY(-60px) rotate(-20deg)}50%{transform:translate(14px,140px) rotate(18deg)}100%{transform:translateY(350px) rotate(-14deg)}}
+@keyframes liftl{0%{transform:rotate(0)}100%{transform:rotate(-48deg)}}
+@keyframes liftr{0%{transform:rotate(0)}100%{transform:rotate(48deg)}}
+@keyframes light{0%{fill:#6b5a86}}
+@keyframes ship{0%{transform:translateX(-330px)}}
+@keyframes bx{0%{transform:translateX(0)}100%{transform:translateX(196px)}}
+@keyframes by{0%{transform:translateY(0)}100%{transform:translateY(-74px)}}
+@keyframes swing{0%,88%,100%{transform:rotate(0)}95%{transform:rotate(16deg)}}
+@keyframes bus{0%{transform:translateX(-110px)}100%{transform:translateX(470px)}}
+.still .scene,.still .scene *{animation:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button id="mute" aria-label="Звук"></button>
+<div id="score" hidden></div>
+<main id="stage" class="center"><h1 style="margin:auto">Загружаем игру</h1></main>
+<div id="hostbar"></div>
+<div id="toast" role="status"></div>
+<dialog id="invites"></dialog>
+<!--DEMO-->
+<script src="static/qrcode.js"></script>
+<script src="static/scenes.js"></script>
+<script src="static/app.js"></script>
+</body></html>

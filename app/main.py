@@ -411,6 +411,15 @@ async def _lifespan(_app: FastAPI):
 
 app = FastAPI(title="Создатель", version="1.0.2", lifespan=_lifespan)
 
+# Новогодняя игра на /gifts/. Без ключа ведущего не включается; ее сбой не мешает Создателю.
+if os.environ.get("GIFTS_HOST_KEY"):
+    try:
+        from gifts import create_router as _gifts_router
+
+        app.include_router(_gifts_router(), prefix="/gifts")
+    except Exception:
+        logging.getLogger("gifts").exception("Новогодняя игра не запустилась")
+
 # Ключ владельца: закрывает генерацию офферов, запуск и удаление лендингов.
 # Публичными остаются только /l/{id}, /api/smoke-event, /health -- им и
 # положено быть открытыми (их дергают браузеры посетителей лендингов).
